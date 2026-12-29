@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Historia de la Física · Biblioteca digital</title>
+    <meta
+      name="description"
+      content="Once etapas para explorar la historia de la física, desde la Antigüedad hasta la actualidad."
+    />
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="#inicio" class="brand"
+          ><svg
+            viewBox="0 0 48 48"
+            width="38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <ellipse
+              cx="24"
+              cy="24"
+              rx="22"
+              ry="9"
+              transform="rotate(-38 24 24)"
+            />
+            <ellipse
+              cx="24"
+              cy="24"
+              rx="22"
+              ry="9"
+              transform="rotate(38 24 24)"
+            />
+            <circle cx="24" cy="24" r="3" fill="currentColor" /></svg
+          >Archivo de Física</a
+        ><a href="#etapas">Biblioteca</a
+        ><button id="favs">Guardados <span id="nf">0</span></button
+        ><button id="tema" aria-label="Cambiar tema">☾</button>
+      </nav>
+    </header>
+    <main id="inicio">
+      <section class="hero">
+        <div class="wrap">
+          <div id="cosmos" aria-hidden="true"></div>
+          <div class="intro">
+            <small>Biblioteca digital &nbsp; / &nbsp; Vol. 01</small>
+            <h1>Historia de la <em>Física</em></h1>
+            <p>
+              De las primeras observaciones del cielo a las partículas
+              elementales. Un recorrido en once etapas.
+            </p>
+            <button id="seguir" class="cta">Comenzar lectura &nbsp; →</button
+            ><span id="avance"></span>
+          </div>
+        </div>
+      </section>
+      <section id="etapas" class="wrap">
+        <div class="top">
+          <h2>Etapas históricas</h2>
+          <label
+            >⌕
+            <input
+              type="search"
+              id="buscar"
+              placeholder="Buscar tema o científico…"
+              aria-label="Buscar por tema o científico"
+          /></label>
+        </div>
+        <div class="filters">
+          <button data-f="0">Todas</button><button data-f="1">Guardadas</button
+          ><button data-f="2">Por leer</button><button data-f="3">Leídas</button
+          ><output id="cuenta"></output>
+        </div>
+        <div id="grid"></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="https://github.com/ak2217/Historia-fisica">Proyecto original ↗</a
+      ><a href="#inicio">Volver arriba ↑</a>
+    </footer>
+    <dialog aria-labelledby="titulo">
+      <button id="cerrar" aria-label="Cerrar">×</button>
+      <article id="texto"></article>
+      <div class="actions">
+        <button id="leido"></button><button id="guardar"></button
+        ><button id="print">Imprimir / PDF</button>
+      </div>
+      <div class="pasos">
+        <button id="prev">← Anterior</button
+        ><button id="next">Siguiente →</button>
+      </div>
+    </dialog>
+    <script src="catalogo.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
