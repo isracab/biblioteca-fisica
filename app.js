@@ -124,7 +124,7 @@ function render() {
         )
           return "";
         count++;
-        return `<article class="card"><div class="cover c${i % 4}"><img src="portadas/${i+1}.svg" alt=""><b>${num(i)}</b></div><div class="body"><small>${dates[i]} ${read(i) ? " · ✓ Leída" : ""}</small><h3>${names[i]}</h3><p>${desc}</p>${recursos(i)}</div></article>`;
+        return `<article class="card"><div class="cover c${i % 4}" data-open="${i}"><picture>${i < 5 ? `<source media="(prefers-reduced-motion: no-preference)" type="image/svg+xml" srcset="portadas/animadas/${i+1}.svg">` : ""}<img src="portadas/${i+1}.svg" alt=""></picture><b>${num(i)}</b></div><div class="body"><small>${dates[i]} ${read(i) ? " · ✓ Leída" : ""}</small><h3><button class="ficha" data-open="${i}" aria-haspopup="dialog">${names[i]}</button></h3><p>${desc}</p>${recursos(i)}</div></article>`;
       })
       .join("") ||
     '<p>Sin coincidencias. <button id="reset">Ver todas</button></p>';
@@ -198,7 +198,12 @@ function setFilter(i) {
   $("buscar").value = "";
   render();
 }
+$("grid").addEventListener("error", e => {
+  if (e.target.matches("picture img")) e.target.previousElementSibling?.remove();
+}, true);
 document.onclick = (e) => {
+  const ficha = e.target.closest("[data-open]");
+  if (ficha) return openCard(Number(ficha.dataset.open));
   let el = e.target.closest("button");
   if (!el) return;
   let d = el.dataset;
