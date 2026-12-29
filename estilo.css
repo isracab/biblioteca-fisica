@@ -482,3 +482,10 @@ dialog form button {float:right;font-size:26px}
 .cover picture { display: block; width: 100%; height: 100%; }
 .card .ficha { font: inherit; letter-spacing: inherit; color: inherit; text-align: left; padding: 0; border: 0; background: none; cursor: pointer; }
 .card .ficha:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+#herramientas { margin-block: 3rem; }
+.solar-link { display:flex; align-items:center; gap:clamp(12px,3vw,32px); padding:clamp(16px,3vw,32px); border:1px solid var(--line); border-radius:18px; background:var(--card); color:var(--soft); font-weight:400; white-space:normal; }
+.solar-link strong { display:block; color:var(--ink); font-size:1.45rem; }
+.solar-link span:first-child { background:#10253d; color:#ffbc65; font-size:34px; border-radius:50%; width:54px; flex:none; text-align:center; }
+.solar-link span:last-child { margin-left:auto; font-size:26px; color:var(--accent); }
+.solar-link:is(:hover,:focus-visible) { outline:2px solid var(--accent); }

@@ -1,0 +1,67 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Solar Watch</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#090b0f;color:#f6f6f7;font:16px Arial,sans-serif;max-width:1400px;padding:0 5%}header,section,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:80px;border-bottom:1px solid #272b32;font-size:21px;letter-spacing:-.7px}b i{color:#ff8650;font:32px Arial;vertical-align:middle;margin-right:9px}small,time,footer,button{font:12px monospace;color:#a4acba;letter-spacing:.5px}h1{font-size:clamp(30px,4vw,50px);letter-spacing:-1.8px;margin:36px 0 22px}main{display:grid;grid-template-columns:1.28fr 1fr;gap:18px}article{background:#11141a;border:1px solid #282c34;border-radius:18px;padding:24px;min-width:0}article:first-child{grid-row:span 2;background:black;display:flex;flex-direction:column;justify-content:space-between}img{display:block;width:min(100%,52vh);margin:12px auto;cursor:zoom-in}button{background:#191c22;border:1px solid #333842;border-radius:8px;padding:10px 14px;cursor:pointer}button:hover,button.active{color:#ff9969;background:#301d15;border-color:#995236}nav{justify-content:center}strong{display:block;font-size:39px;margin:18px 0 0;letter-spacing:-1px}svg{width:100%;height:96px;display:block;margin:12px 0;background:repeating-linear-gradient(#282c34 0 1px,transparent 1px 32px)}footer{padding:22px 0;flex-wrap:wrap}a{color:inherit}dialog{background:black;border:none}dialog::backdrop{background:#000d}dialog img{width:min(85vw,82vh);cursor:zoom-out} @media(max-width:800px){main{grid-template-columns:100%}article{padding:17px}button{padding:10px}header{font-size:18px}}
+nav{flex-wrap:wrap}dialog img{max-width:100%}:focus-visible{outline:3px solid #ffa679;outline-offset:3px}p,details{font:14px/1.5 Arial,sans-serif;color:#c2cad6;margin:12px 0 0}
+summary{cursor:pointer;color:#ffad85}
+details[open] summary{margin-bottom:8px}
+#interpretation{color:#fff;font-weight:bold}
+</style>
+<p><a href="../#herramientas">← Biblioteca de Física</a></p><header><b><i>☀</i>Solar Watch</b><time id="clock"></time></header>
+<h1>Actividad solar</h1>
+<main><article><section>Disco solar <small>NASA · SDO / AIA</small></section>
+<img role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" id="sun" alt="Observación solar en ultravioleta extremo" onclick="if(this.naturalWidth)zoom.showModal()">
+<div><nav id="bands"></nav>
+<p id="bandInfo" aria-live="polite"></p>
+<details><summary>¿Qué significan Å y los colores?</summary>
+Å significa ángstrom, una unidad de longitud que equivale a 0,1 nanómetros. Cada botón selecciona una longitud de onda de luz ultravioleta extrema. El instrumento AIA del observatorio solar SDO de la NASA registra esa luz invisible. Los colores se añaden para distinguir las bandas. Las zonas más brillantes emiten más luz en la banda elegida.</details></div></article>
+<article><section>Rayos X <small>GOES · 24 H</small></section><div id="xray"></div>
+<p>Los satélites GOES miden cuánta energía solar en rayos X llega cada segundo a un metro cuadrado cerca de la Tierra. Un pico brusco puede indicar una llamarada.</p>
+<details><summary>¿Cómo leo la cifra y los picos?</summary>
+W/m² significa vatios por metro cuadrado. Por ejemplo, 4,8e-7 equivale a 0,00000048. La gráfica muestra las últimas 24 horas en la banda de 0,1 a 0,8 nanómetros.
+<p>Las llamaradas se clasifican por su valor máximo. Las clases A, B, C, M y X van de menor a mayor intensidad. M1 es diez veces más intensa que C1. La cifra grande muestra la última lectura, que puede ser inferior al pico.</p></details></article>
+<article><section>Índice geomagnético Kp <small>NOAA · 7 D</small></section><div id="kp"></div>
+<p id="interpretation"></p>
+<p>El índice Kp resume cuánto se alteró el campo magnético terrestre en intervalos de tres horas. La gráfica muestra los últimos siete días.</p>
+<details><summary>¿Qué implica un Kp alto?</summary>
+La escala va de 0 a 9. Por debajo de 4 hay poca perturbación. Un 4 indica actividad elevada y a partir de 5 hay tormenta geomagnética. Con valores altos pueden verse auroras más lejos de los polos. La visibilidad también depende de tu ubicación, la oscuridad y las nubes.</details></article></main>
+<details><summary>¿Cómo leo las gráficas y las horas?</summary>
+El tiempo avanza hacia la derecha. Cada gráfica ajusta su altura al mínimo y al máximo del periodo. La fecha bajo cada curva corresponde a su última medición. El reloj superior indica la hora actual en tiempo universal coordinado (UTC). La app consulta las fuentes cada cinco minutos y cada fuente publica a su propio ritmo.</details>
+<footer><span id="status">Consultando datos…</span><span><a href="https://sdo.gsfc.nasa.gov/data/">NASA SDO</a> · <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a></span></footer>
+<dialog aria-label="Disco solar ampliado" id="zoom" onclick="this.close()"><button>Cerrar</button><img id="large" alt="Sol ampliado"></dialog>
+<script>
+const tick=()=>clock.textContent=new Date().toISOString().slice(11,19)+' UTC'
+tick();setInterval(tick,1000)
+let band=304
+const descriptions={
+ 304:'304 Å · Observa el gas relativamente frío sobre la superficie solar. En el borde puedes distinguir protuberancias, grandes arcos de plasma.',
+ 171:'171 Å · Busca arcos brillantes en la corona, la atmósfera exterior del Sol. El plasma caliente dibuja el recorrido del campo magnético.',
+ 193:'193 Å · Las regiones oscuras pueden ser agujeros coronales, zonas de menor densidad desde las que escapa viento solar rápido.'
+}
+function photo(){
+ document.getElementById('bandInfo').textContent=descriptions[band]
+ sun.alt='Ampliar disco solar a '+band+' Å'
+ sun.onerror=()=>sun.alt='Imagen solar no disponible'
+ sun.src=large.src='https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0'+band+'.jpg?t='+Date.now()
+ for(let b of bands.children)b.setAttribute('aria-pressed',b.classList.toggle('active',parseInt(b.textContent)==band))
+}
+for(let n of [304,171,193]){
+ let b=document.createElement('button');b.textContent=n+' Å';b.onclick=()=>{band=n;photo()};bands.append(b)
+}
+async function chart(el,name,key,color){
+ try{
+ let r=await fetch('https://services.swpc.noaa.gov/'+(key==='flux'?'json/goes/primary/':'products/')+name+'.json',{cache:'no-store'})
+ let rows=(await r.json()).filter(d=>Number.isFinite(d[key])&&(key!='flux'||d.energy=='0.1-0.8nm'))
+ let last=rows.at(-1),v=last[key],date=last.time_tag.slice(0,16).replace('T',' ')
+ if(key==='Kp') document.getElementById('interpretation').textContent='Último intervalo · '+(v>=5?'Tormenta geomagnética':v>=4?'Actividad elevada':'Sin tormenta geomagnética')
+ let data=rows.map(d=>d[key]),min=Math.min(...data),max=Math.max(...data)
+ let points=data.map((a,i)=>[i*500/(data.length-1||1),91-85*(a-min)/(max-min||1)].join(',')).join(' ')
+ let stale=Date.now()-Date.parse(date.replace(' ','T')+'Z')>(key=='flux'?20:420)*60000
+ el.innerHTML='<strong>'+(key=='flux'?v.toExponential(2)+' <small>W/m²</small>':v.toFixed(2)+' <small>/ 9</small>')+'</strong><svg viewBox="0 0 500 96" preserveAspectRatio="none"><polygon fill="'+color+'20" points="0,96 '+points+' 500,96"/><polyline stroke="'+color+'" stroke-width="2" fill="none" points="'+points+'"/></svg><small>'+(stale?'Datos antiguos · ':'')+date+' UTC</small>'
+ }catch{if(key==='Kp')document.getElementById('interpretation').textContent='';el.textContent='Datos no disponibles'}
+}
+function update(){
+ photo();chart(xray,'xrays-1-day','flux','#ff8953');chart(kp,'noaa-planetary-k-index','Kp','#81c8ff')
+ document.getElementById('status').textContent='Consulta automática cada 5 min'
+}
+update();setInterval(update,300000)
+</script></html>
