@@ -467,3 +467,26 @@ dialog p {
 .aportes span,.aportes p{display:block;color:var(--soft);font-size:15px;font-weight:400;margin-top:10px}
 .aportes p{font-size:14px;margin-top:20px}
 footer{flex-wrap:wrap}
+
+.recursos {
+  width: 100%;
+  min-width: 0;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 8px;
+  font: 600 14px/1.5 system-ui, sans-serif;
+}
+.recursos div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 10px;
+}
+.recursos a { color: var(--accent); padding: 5px 0; }
+.recursos audio { width: 100%; min-width: 0; height: 44px; }
+.dark audio { color-scheme: dark; }
+@media print { .recursos { display: none; } }

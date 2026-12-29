@@ -124,7 +124,7 @@ function render() {
         )
           return "";
         count++;
-        return `<article class="card"><div class="cover c${i % 4}"><img src="portadas/${i+1}.svg" alt=""><b>${num(i)}</b><button data-save="${i}" aria-label="Guardar ${names[i]}" aria-pressed="${fav(i)}">${fav(i) ? "★" : "☆"}</button></div><div class="body"><small>${dates[i]} ${read(i) ? " · ✓ Leída" : ""}</small><h3>${names[i]}</h3><p>${desc}</p><button class="link" data-open="${i}">Leer ficha &nbsp; ↗</button>${i === 0 ? ' <a href="antiguedad.pdf" download>Descargar PDF ↓</a>' : ""}</div></article>`;
+        return `<article class="card"><div class="cover c${i % 4}"><img src="portadas/${i+1}.svg" alt=""><b>${num(i)}</b><button data-save="${i}" aria-label="Guardar ${names[i]}" aria-pressed="${fav(i)}">${fav(i) ? "★" : "☆"}</button></div><div class="body"><small>${dates[i]} ${read(i) ? " · ✓ Leída" : ""}</small><h3>${names[i]}</h3><p>${desc}</p><button class="link" data-open="${i}">Leer ficha &nbsp; ↗</button>${recursos(i)}</div></article>`;
       })
       .join("") ||
     '<p>Sin coincidencias. <button id="reset">Ver todas</button></p>';
@@ -137,7 +137,25 @@ function toggle(key, i) {
   save();
   render();
 }
+function recursos(i) {
+  const base = 'medios/' + String(i + 1).padStart(2, '0');
+  const titulo = names[i];
+  return `<div class="recursos">
+    <div><a href="${base}.pdf" target="_blank" rel="noopener" aria-label="Abrir ficha breve de ${titulo} en PDF">Ficha breve · PDF ↗</a>
+    <a href="${base}.pdf" download="${titulo}.pdf" aria-label="Descargar ficha breve de ${titulo}">Descargar ↓</a></div>
+    <div><span>Audio breve</span><a href="${base}.m4a" download="${titulo}.m4a" aria-label="Descargar audio de ${titulo}">M4A ↓</a></div>
+    <audio controls preload="none" aria-label="Resumen breve de ${titulo}" src="${base}.m4a"></audio>
+    ${i === 0 ? '<div><a href="antiguedad.pdf" target="_blank" rel="noopener">Informe original ↗</a><a href="antiguedad.pdf" download>PDF ↓</a></div>' : ''}
+  </div>`;
+}
+function pauseOthers(except) {
+  document.querySelectorAll("audio").forEach(a => {
+    if (a !== except && !a.paused) a.pause();
+  });
+}
+document.addEventListener("play", e => pauseOthers(e.target), true);
 let dlg = document.querySelector("dialog");
+dlg.addEventListener("close", () => dlg.querySelector("audio")?.pause());
 function labels() {
   $("guardar").textContent = fav(current) ? "★ Guardada" : "☆ Guardar";
   $("leido").textContent = read(current)
@@ -145,13 +163,14 @@ function labels() {
     : "Marcar como leída";
 }
 function openCard(i) {
+  pauseOthers();
   current = i;
   state.last = i;
   state.started = true;
   save();
   $("seguir").textContent = "Continuar lectura →";
   $("texto").innerHTML =
-    `<small>Ficha nueva · ${num(i)} / 11</small><h2 id="titulo">${catalogo[i][0]}</h2><p>${notes[i]}</p>${i === 0 ? '<p><a href="antiguedad.pdf" target="_blank">Abrir resumen original ↗</a> · <a href="antiguedad.pdf" download>Descargar PDF ↓</a></p>' : ""}`;
+    `<small>Ficha breve · ${num(i)} / 11</small><h2 id="titulo">${catalogo[i][0]}</h2><p>${notes[i]}</p>${recursos(i)}`;
   $("prev").disabled = i === 0;
   $("next").disabled = i === 10;
   labels();
