@@ -124,7 +124,7 @@ function render() {
         )
           return "";
         count++;
-        return `<article class="card"><div class="cover c${i % 4}"><img src="portadas/${i+1}.svg" alt=""><b>${num(i)}</b><button data-save="${i}" aria-label="Guardar ${names[i]}" aria-pressed="${fav(i)}">${fav(i) ? "★" : "☆"}</button></div><div class="body"><small>${dates[i]} ${read(i) ? " · ✓ Leída" : ""}</small><h3>${names[i]}</h3><p>${desc}</p><button class="link" data-open="${i}">Leer ficha &nbsp; ↗</button>${recursos(i)}</div></article>`;
+        return `<article class="card"><div class="cover c${i % 4}"><img src="portadas/${i+1}.svg" alt=""><b>${num(i)}</b></div><div class="body"><small>${dates[i]} ${read(i) ? " · ✓ Leída" : ""}</small><h3>${names[i]}</h3><p>${desc}</p>${recursos(i)}</div></article>`;
       })
       .join("") ||
     '<p>Sin coincidencias. <button id="reset">Ver todas</button></p>';
@@ -137,17 +137,33 @@ function toggle(key, i) {
   save();
   render();
 }
+const informes = ["antiguedad.pdf", "informes/02.pdf", "informes/03.pdf"];
+const podcasts = {1: "podcasts/02.mp3"};
 function recursos(i) {
-  const base = 'medios/' + String(i + 1).padStart(2, '0');
-  const titulo = names[i];
+  const pdf = informes[i], mp3 = podcasts[i];
+  const label = mp3 ? "Escuchar podcast de " : "Podcast no disponible de ";
   return `<div class="recursos">
-    <div><a href="${base}.pdf" target="_blank" rel="noopener" aria-label="Abrir ficha breve de ${titulo} en PDF">Ficha breve · PDF ↗</a>
-    <a href="${base}.pdf" download="${titulo}.pdf" aria-label="Descargar ficha breve de ${titulo}">Descargar ↓</a></div>
-    <div><span>Audio breve</span><a href="${base}.m4a" download="${titulo}.m4a" aria-label="Descargar audio de ${titulo}">M4A ↓</a></div>
-    <audio controls preload="none" aria-label="Resumen breve de ${titulo}" src="${base}.m4a"></audio>
-    ${i === 0 ? '<div><a href="antiguedad.pdf" target="_blank" rel="noopener">Informe original ↗</a><a href="antiguedad.pdf" download>PDF ↓</a></div>' : ''}
+    ${pdf ? `<a class="resumen" data-report="${i}" href="${pdf}" target="_blank" rel="noopener" aria-label="Ver resumen de ${names[i]} en PDF">Ver resumen</a>` : '<button disabled>Ver resumen</button>'}
+    <button class="pod" data-audio="${i}" ${mp3 ? "" : "disabled"} aria-label="${label}${names[i]}" title="${label}${names[i]}">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17v-5a9 9 0 0118 0v5"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>
+    </button>
+    ${mp3 ? "" : `<span>${pdf ? "Podcast no disponible" : "Resumen y podcast no disponibles"}</span>`}
   </div>`;
 }
+const player = document.createElement("dialog");
+player.setAttribute("aria-labelledby","episodio");
+player.innerHTML = '<form method="dialog"><button aria-label="Cerrar podcast">×</button></form><small>Podcast · Gemini</small><h2 id="episodio"></h2><audio controls></audio>';
+document.body.append(player);
+const track = player.querySelector("audio");
+player.onclose = () => track.pause();
+document.addEventListener("click", e => {
+  const link = e.target.closest("[data-report]");
+  if (!link) return;
+  state.last = Number(link.dataset.report);
+  state.started = true;
+  save();
+  $("seguir").textContent = "Continuar lectura →";
+});
 function pauseOthers(except) {
   document.querySelectorAll("audio").forEach(a => {
     if (a !== except && !a.paused) a.pause();
@@ -187,8 +203,14 @@ document.onclick = (e) => {
   if (!el) return;
   let d = el.dataset;
   if (d.f != null) setFilter(+d.f);
-  if (d.open != null) openCard(+d.open);
-  if (d.save != null) toggle("fav", +d.save);
+  if (d.audio != null && podcasts[d.audio]) {
+    $("episodio").textContent = names[d.audio];
+    track.src = podcasts[d.audio];
+    track.setAttribute("aria-label", "Podcast de " + names[d.audio]);
+    player.showModal();
+    track.play().catch(() => {});
+  }
+
   if (el.id === "reset") setFilter(0);
 };
 $("tema").onclick = () => {

@@ -468,25 +468,12 @@ dialog p {
 .aportes p{font-size:14px;margin-top:20px}
 footer{flex-wrap:wrap}
 
-.recursos {
-  width: 100%;
-  min-width: 0;
-  margin-top: 12px;
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-  display: grid;
-  grid-template-columns: minmax(0,1fr);
-  gap: 8px;
-  font: 600 14px/1.5 system-ui, sans-serif;
-}
-.recursos div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 4px 10px;
-}
-.recursos a { color: var(--accent); padding: 5px 0; }
-.recursos audio { width: 100%; min-width: 0; height: 44px; }
-.dark audio { color-scheme: dark; }
-@media print { .recursos { display: none; } }
+.recursos {width:100%;display:grid;grid-template-columns:1fr 46px;gap:8px 12px;margin-top:12px}
+.recursos :is(a,button) {display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--accent);border-radius:12px;font:600 15px system-ui;text-decoration:none;color:var(--accent);padding:0}
+.recursos a.resumen,.recursos button.pod:enabled {background:var(--accent);color:var(--paper)}
+.recursos button:disabled {opacity:.55;cursor:not-allowed}
+.recursos span {grid-column:1/-1;color:var(--soft);font:13px system-ui}
+.recursos :enabled:hover,.recursos a:hover {filter:brightness(1.15)}
+dialog audio {width:100%;margin-top:16px}
+dialog form button {float:right;font-size:26px}
+@media print { .recursos { display:none } }
