@@ -8,7 +8,7 @@
       name="description"
       content="Once etapas para explorar la historia de la física, desde la Antigüedad hasta la actualidad."
     />
-    <link rel="stylesheet" href="estilo.css" />
+    <link rel="stylesheet" href="estilo.css?v=2" />
   </head>
   <body>
     <header>
@@ -37,7 +37,7 @@
             />
             <circle cx="24" cy="24" r="3" fill="currentColor" /></svg
           >Archivo de Física</a
-        ><a href="#etapas">Biblioteca</a
+        ><a href="#etapas">Biblioteca</a><a href="#contribuir">Contribuir</a
         ><button id="favs">Guardados <span id="nf">0</span></button
         ><button id="tema" aria-label="Cambiar tema">☾</button>
       </nav>
@@ -77,8 +77,43 @@
         </div>
         <div id="grid"></div>
       </section>
+      <section class="wrap aportes" id="contribuir">
+        <small>Comunidad</small>
+        <h2>¿Quieres contribuir?</h2>
+        <div>
+          <a
+            href="https://github.com/isracab/biblioteca-fisica/issues/new?title=Correcci%C3%B3n+%E2%80%94+&amp;body=Ficha%3A%0A%0AFragmento%3A%0A%0ACorrecci%C3%B3n+propuesta%3A%0A%0AFuente%3A"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Corregir un error ↗<span
+              >Señala la ficha, el fragmento y la fuente que respalda tu
+              corrección.</span
+            ></a
+          ><a
+            href="https://github.com/isracab/biblioteca-fisica/issues/new?title=Nuevo+tema+%E2%80%94+&amp;body=Tema%3A%0A%0A%C2%BFPor+qu%C3%A9+incluirlo%3F%0A%0AFuentes+sugeridas%3A"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Proponer un tema ↗<span
+              >Cuéntanos qué descubrimiento o etapa te gustaría explorar y por
+              qué.</span
+            ></a
+          ><a
+            href="https://github.com/isracab/biblioteca-fisica/issues/new?title=Traducci%C3%B3n+%E2%80%94+&amp;body=Ficha%3A%0A%0AIdioma%3A%0A%0APropuesta%3A"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Ofrecer una traducción ↗<span
+              >Elige una ficha e indica a qué idioma quieres traducirla.</span
+            ></a
+          >
+        </div>
+        <p>
+          Se abrirá un borrador en GitHub. Necesitas una cuenta para enviarlo.
+          Tu propuesta será pública cuando la envíes.
+        </p>
+      </section>
     </main>
     <footer class="wrap">
+      <a href="#contribuir">Contribuir</a>
       <a href="https://github.com/ak2217/Historia-fisica">Proyecto original ↗</a
       ><a href="#inicio">Volver arriba ↑</a>
     </footer>
@@ -95,6 +130,6 @@
       </div>
     </dialog>
     <script src="catalogo.js"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=2"></script>
   </body>
 </html>

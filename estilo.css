@@ -454,3 +454,16 @@ dialog p {
     background: white;
   }
 }
+.cover{aspect-ratio:12/5;height:auto}
+.cover img{display:block;width:100%;height:100%;object-fit:cover}
+.cover b{color:#fff3d6;background:#091c32cc;border-radius:5px;padding:2px 7px;left:12px;top:12px}
+.cover button{right:12px;top:12px}
+.aportes{padding:48px 0;border-top:1px solid var(--line)}
+.aportes small,.aportes a{color:var(--accent)}
+.aportes h2{margin:10px 0 26px}
+.aportes div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.aportes a{padding:22px;border:1px solid var(--line);background:var(--card);border-radius:16px;font-size:17px}
+.aportes a:hover{border-color:currentColor;text-decoration:none}
+.aportes span,.aportes p{display:block;color:var(--soft);font-size:15px;font-weight:400;margin-top:10px}
+.aportes p{font-size:14px;margin-top:20px}
+footer{flex-wrap:wrap}

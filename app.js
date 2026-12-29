@@ -124,7 +124,7 @@ function render() {
         )
           return "";
         count++;
-        return `<article class="card"><div class="cover c${i % 4}">${art(i)}<b>${num(i)}</b><button data-save="${i}" aria-label="Guardar ${names[i]}" aria-pressed="${fav(i)}">${fav(i) ? "★" : "☆"}</button></div><div class="body"><small>${dates[i]} ${read(i) ? " · ✓ Leída" : ""}</small><h3>${names[i]}</h3><p>${desc}</p><button class="link" data-open="${i}">Leer ficha &nbsp; ↗</button>${i === 0 ? ' <a href="antiguedad.pdf" download>Descargar PDF ↓</a>' : ""}</div></article>`;
+        return `<article class="card"><div class="cover c${i % 4}"><img src="portadas/${i+1}.svg" alt=""><b>${num(i)}</b><button data-save="${i}" aria-label="Guardar ${names[i]}" aria-pressed="${fav(i)}">${fav(i) ? "★" : "☆"}</button></div><div class="body"><small>${dates[i]} ${read(i) ? " · ✓ Leída" : ""}</small><h3>${names[i]}</h3><p>${desc}</p><button class="link" data-open="${i}">Leer ficha &nbsp; ↗</button>${i === 0 ? ' <a href="antiguedad.pdf" download>Descargar PDF ↓</a>' : ""}</div></article>`;
       })
       .join("") ||
     '<p>Sin coincidencias. <button id="reset">Ver todas</button></p>';
