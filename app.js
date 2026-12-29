@@ -138,7 +138,7 @@ function toggle(key, i) {
   render();
 }
 const informes = ["antiguedad.pdf", "informes/02.pdf", "informes/03.pdf"];
-const podcasts = {1: "podcasts/02.mp3"};
+const podcasts = {1: "podcasts/02-Medieval.mp3", 2: "podcasts/03-Renacimiento.mp3"};
 function recursos(i) {
   const pdf = informes[i], mp3 = podcasts[i];
   const label = mp3 ? "Escuchar podcast de " : "Podcast no disponible de ";
