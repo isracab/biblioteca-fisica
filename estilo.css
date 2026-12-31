@@ -598,8 +598,7 @@ body:has(#reader[open]) { overflow:hidden }
   .search-tools { justify-content:flex-start }
 }
 @media (max-width:740px) {
-  #stage-search, #pdf-toggle { width:100% }
-  #stage-search input { min-width:0 }
+  #pdf-toggle { width:100% }
   #pdf-form { display:grid; grid-template-columns:minmax(0,1fr) auto }
   #pdf-form input { grid-column:1/-1 }
   .pdf-result { padding:15px }

@@ -92,11 +92,6 @@ function save() {
     localStorage.setItem("fisica1", JSON.stringify(state));
   } catch {}
 }
-const clean = (s) =>
-  s
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
 const num = (i) => String(i + 1).padStart(2, "0");
 const fav = (i) => state.fav.includes(i),
   read = (i) => state.read.includes(i);
@@ -113,18 +108,11 @@ function render() {
   document
     .querySelectorAll("[data-f]")
     .forEach((el) => el.setAttribute("aria-pressed", +el.dataset.f === filter));
-  let q = clean($("buscar").value.trim()),
-    count = 0;
+  let count = 0;
   $("grid").innerHTML =
     catalogo
-      .map(([title, desc], i) => {
-        if (
-          ![true, fav(i), !read(i), read(i)][filter] ||
-          !clean(
-            [title, desc, names[i], notes[i], dates[i]].join(" "),
-          ).includes(q)
-        )
-          return "";
+      .map(([, desc], i) => {
+        if (![true, fav(i), !read(i), read(i)][filter]) return "";
         count++;
         return `<article class="card"><div class="cover c${i % 4}" data-open="${i}"><picture>${i < 5 ? `<source media="(prefers-reduced-motion: no-preference)" type="image/svg+xml" srcset="portadas/animadas/${i+1}.svg">` : ""}<img src="portadas/${i+1}.svg" alt=""></picture><b>${num(i)}</b><button type="button" class="bookmark" data-fav="${i}" aria-label="${bookmarkLabel(i)}" aria-pressed="${fav(i)}">${bookmarkIcon}</button></div><div class="body"><small>${dates[i]} ${read(i) ? " · ✓ Leída" : ""}</small><h3><button class="ficha" data-open="${i}" aria-haspopup="dialog">${names[i]}</button></h3><p>${desc}</p>${recursos(i)}</div></article>`;
       })
@@ -200,7 +188,6 @@ function openCard(i) {
 }
 function setFilter(i) {
   filter = i;
-  $("buscar").value = "";
   render();
 }
 $("grid").addEventListener("error", e => {
@@ -242,7 +229,6 @@ $("favs").onclick = () => {
   setFilter(1);
   $("etapas").scrollIntoView();
 };
-$("buscar").oninput = render;
 $("seguir").onclick = () => openCard(state.last);
 $("cerrar").onclick = () => dlg.close();
 $("prev").onclick = () => openCard(current - 1);
@@ -263,7 +249,7 @@ function pdfMode(active) {
   $("pdf-toggle").setAttribute("aria-expanded", String(active));
   $("pdf-toggle").querySelector("span").textContent = active ? "Volver a las etapas" : "Buscar en PDF · I–VII";
   $("pdf-search").hidden = !active;
-  for (const el of [$("stage-search"), $("grid"), document.querySelector(".filters")]) el.hidden = active;
+  for (const el of [$("grid"), document.querySelector(".filters")]) el.hidden = active;
   if (!active) return;
   $("pdf-query").focus();
   searchReady ||= import("./buscador.mjs").then(module => module.init(names.slice(0, 7), informes.slice(0, 7))).catch(() => {
