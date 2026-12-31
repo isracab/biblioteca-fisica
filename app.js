@@ -140,7 +140,7 @@ function toggle(key, i) {
   render();
 }
 const informes = ["antiguedad.pdf", "informes/02.pdf", "informes/03.pdf", "informes/04.pdf", "informes/05.pdf", "informes/06.pdf", "informes/07.pdf", "informes/08.pdf", "informes/09.pdf", "informes/10.pdf", "informes/11.pdf"];
-const podcasts = {1: "podcasts/02-Medieval.mp3", 2: "podcasts/03-Renacimiento.mp3", 3: "podcasts/04.mp3", 4: "podcasts/05.mp3", 6: "podcasts/07.mp3", 7: "podcasts/08.mp3", 10: "podcasts/11.mp3"};
+const podcasts = {1: "podcasts/02-Medieval.mp3", 2: "podcasts/03-Renacimiento.mp3", 3: "podcasts/04.mp3", 4: "podcasts/05.mp3", 5: "podcasts/06.mp3", 6: "podcasts/07.mp3", 7: "podcasts/08.mp3", 8: "podcasts/09.mp3", 9: "podcasts/10.mp3", 10: "podcasts/11.mp3"};
 function recursos(i) {
   const pdf = informes[i], mp3 = podcasts[i];
   const label = mp3 ? "Escuchar podcast de " : "Podcast no disponible de ";
@@ -238,6 +238,7 @@ $("tema").onclick = () => {
   render();
 };
 $("favs").onclick = () => {
+  pdfMode(false);
   setFilter(1);
   $("etapas").scrollIntoView();
 };
@@ -256,3 +257,23 @@ $("leido").onclick = () => {
 };
 $("print").onclick = () => window.print();
 render();
+
+let searchReady;
+function pdfMode(active) {
+  $("pdf-toggle").setAttribute("aria-expanded", String(active));
+  $("pdf-toggle").querySelector("span").textContent = active ? "Volver a las etapas" : "Buscar en PDF · I–VII";
+  $("pdf-search").hidden = !active;
+  for (const el of [$("stage-search"), $("grid"), document.querySelector(".filters")]) el.hidden = active;
+  if (!active) return;
+  $("pdf-query").focus();
+  searchReady ||= import("./buscador.mjs").then(module => module.init(names.slice(0, 7), informes.slice(0, 7))).catch(() => {
+    searchReady = null;
+    $("pdf-status").textContent = "No se pudo abrir la búsqueda. Comprueba la conexión y vuelve a intentarlo.";
+  });
+}
+$("pdf-toggle").onclick = () => pdfMode($("pdf-search").hidden);
+$("pdf-form").onsubmit = async event => {
+  event.preventDefault();
+  const search = await searchReady;
+  if (search) search();
+};

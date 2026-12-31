@@ -496,3 +496,115 @@ dialog form button {float:right;font-size:26px}
 .solar-link span:first-child { background:#10253d; color:#ffbc65; font-size:34px; border-radius:50%; width:54px; flex:none; text-align:center; }
 .solar-link span:last-child { margin-left:auto; font-size:26px; color:var(--accent); }
 .solar-link:is(:hover,:focus-visible) { outline:2px solid var(--accent); }
+
+/* Búsqueda dentro de los informes */
+#etapas [hidden] { display:none !important }
+.search-tools, #pdf-toggle, #pdf-form, .reader-bar {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.search-tools { flex-wrap:wrap; justify-content:flex-end }
+#pdf-toggle, #pdf-form button, .pdf-more {
+  border-radius:24px;
+  min-height:46px;
+  padding:10px 18px;
+  color:var(--paper);
+  background:var(--accent);
+  justify-content:center;
+}
+#pdf-toggle[aria-expanded="true"] { color:var(--accent); background:var(--card); border:1px solid var(--line) }
+.pdf-intro { color:var(--soft); margin:12px 0 18px }
+#pdf-form input, #pdf-form select {
+  padding:12px 16px;
+  min-width:0;
+  border-radius:14px;
+  background:var(--card);
+  border:1px solid var(--line);
+  color:var(--ink);
+  font:16px system-ui;
+  min-height:48px;
+}
+#pdf-form input { flex:1 }
+#pdf-form select { max-width:100% }
+#pdf-status { padding:18px 0; font-size:15px; color:var(--soft) }
+#pdf-results { display:grid; gap:12px }
+.pdf-result {
+  display:grid;
+  gap:8px;
+  text-align:left;
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:18px 22px;
+  border-radius:16px;
+  font:16px/1.55 system-ui;
+  overflow-wrap:anywhere;
+}
+.pdf-result:hover { text-decoration:none; border-color:var(--accent) }
+.pdf-result strong, .pdf-result small { color:var(--accent); font:600 14px system-ui; letter-spacing:normal; text-transform:none }
+.pdf-result span { font:18px/1.5 Georgia,serif }
+.pdf-result mark { background:#ffda8c; color:#152b44 }
+.pdf-more { justify-self:center }
+body:has(#reader[open]) { overflow:hidden }
+#reader[open] {
+  display:flex;
+  flex-direction:column;
+  width:min(890px,96vw);
+  height:93vh;
+  height:93dvh;
+  max-height:96dvh;
+  max-width:100vw;
+  padding:0;
+  overflow:hidden;
+}
+.reader-bar { padding:4px 16px; border-bottom:1px solid var(--line); justify-content:center }
+#reader-title { margin-right:auto; font:600 19px Georgia,serif }
+#reader-link { white-space:nowrap; color:var(--accent); text-decoration:underline }
+.reader-bar button { min-width:44px; height:44px; font-size:20px; padding:4px }
+.reader-bar button:hover { background:var(--paper); text-decoration:none }
+.reader-controls, #match-bar { font-size:14px; font-variant-numeric:tabular-nums }
+#match-bar { color:var(--accent); background:var(--paper); padding-block:0 }
+#paper-frame { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable }
+.pdf-sheet { position:relative; background:white; color:#10253d }
+.pdf-sheet canvas { display:block; width:100%; height:100% }
+/* Geometría de TextLayer adaptada de PDF.js 5.4.624, licencia Apache-2.0 en vendor/pdfjs. */
+.textLayer {
+  position:absolute;
+  inset:0;
+  overflow:clip;
+  line-height:1;
+  text-align:initial;
+  text-size-adjust:none;
+  -webkit-text-size-adjust:none;
+  transform-origin:0 0;
+  --min-font-size:1;
+  --text-scale-factor:calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv:calc(1 / var(--min-font-size));
+}
+.textLayer :is(span,br) {
+  color:transparent;
+  position:absolute;
+  white-space:pre;
+  cursor:text;
+  transform-origin:0 0;
+  font-size:calc(var(--text-scale-factor) * var(--font-height));
+  transform:rotate(var(--rotate,0deg)) scaleX(var(--scale-x,1)) scale(var(--min-font-size-inv));
+}
+.textLayer .markedContent { display:contents }
+.textLayer mark { background:#ffe23980; color:transparent }
+.textLayer mark.active-hit { background:#ff9d308c; outline:1px solid #bb6000 }
+@media (max-width:980px) {
+  #etapas .top { flex-direction:column; align-items:stretch }
+  .search-tools { justify-content:flex-start }
+}
+@media (max-width:740px) {
+  #stage-search, #pdf-toggle { width:100% }
+  #stage-search input { min-width:0 }
+  #pdf-form { display:grid; grid-template-columns:minmax(0,1fr) auto }
+  #pdf-form input { grid-column:1/-1 }
+  .pdf-result { padding:15px }
+  #reader[open] { width:100vw; height:100dvh; max-height:100dvh; border-radius:0 }
+  .reader-bar { padding:3px 8px; gap:4px }
+  #reader-title { font-size:16px }
+  #reader-link { font-size:13px }
+}

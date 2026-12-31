@@ -8,7 +8,7 @@
       name="description"
       content="Once etapas para explorar la historia de la física, desde la Antigüedad hasta la actualidad."
     />
-    <link rel="stylesheet" href="estilo.css?v=8" />
+    <link rel="stylesheet" href="estilo.css?v=9" />
   </head>
   <body>
     <header>
@@ -61,7 +61,8 @@
       <section id="etapas" class="wrap">
         <div class="top">
           <h2>Etapas históricas</h2>
-          <label
+          <div class="search-tools">
+          <label id="stage-search"
             >⌕
             <input
               type="search"
@@ -69,7 +70,22 @@
               placeholder="Buscar tema o científico…"
               aria-label="Buscar por tema o científico"
           /></label>
+          <button type="button" id="pdf-toggle" aria-expanded="false" aria-controls="pdf-search">
+            <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M14 21H4V3h10l5 5v4M14 3v6h5"/><circle cx="15" cy="16" r="4"/><path d="m18 19 4 4"/></svg>
+            <span>Buscar en PDF · I–VII</span>
+          </button>
+          </div>
         </div>
+        <section id="pdf-search" aria-label="Buscar en el texto de los PDF" hidden>
+          <p class="pdf-intro">Texto completo de las etapas I a VII, de Antigüedad a Relatividad.</p>
+          <form id="pdf-form" role="search">
+            <input type="search" id="pdf-query" aria-label="Palabra o frase en los PDF" placeholder="Palabra o frase, por ejemplo, gravedad" maxlength="140" required>
+            <select id="pdf-scope" aria-label="Documento"><option value="">Los 7 documentos</option></select>
+            <button type="submit">Buscar</button>
+          </form>
+          <div id="pdf-status" role="status">Busca en el texto completo, con o sin tildes.</div>
+          <div id="pdf-results"></div>
+        </section>
         <div class="filters">
           <button data-f="0">Todas</button><button data-f="1">Guardadas</button
           ><button data-f="2">Por leer</button><button data-f="3">Leídas</button
@@ -137,7 +153,27 @@
         ><button id="next">Siguiente →</button>
       </div>
     </dialog>
+    <dialog id="reader" aria-labelledby="reader-title">
+      <div class="reader-bar">
+        <strong id="reader-title"></strong>
+        <a id="reader-link" target="_blank" rel="noopener">PDF original ↗</a>
+        <button id="reader-close" aria-label="Cerrar lector">×</button>
+      </div>
+      <div class="reader-bar reader-controls">
+        <button id="page-prev" aria-label="Página anterior">←</button>
+        <span id="page-number"></span>
+        <button id="page-next" aria-label="Página siguiente">→</button>
+        <button id="zoom-out" aria-label="Reducir">−</button>
+        <button id="zoom-in" aria-label="Ampliar">+</button>
+      </div>
+      <div class="reader-bar" id="match-bar">
+        <button id="hit-prev" aria-label="Coincidencia anterior">↑</button>
+        <span id="hit-index" role="status"></span>
+        <button id="hit-next" aria-label="Coincidencia siguiente">↓</button>
+      </div>
+      <div id="paper-frame" tabindex="0" aria-label="Página del documento"></div>
+    </dialog>
     <script src="catalogo.js"></script>
-    <script src="app.js?v=10"></script>
+    <script src="app.js?v=11"></script>
   </body>
 </html>
