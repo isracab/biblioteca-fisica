@@ -100,6 +100,8 @@ const clean = (s) =>
 const num = (i) => String(i + 1).padStart(2, "0");
 const fav = (i) => state.fav.includes(i),
   read = (i) => state.read.includes(i);
+const bookmarkIcon = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></svg>';
+const bookmarkLabel = i => (fav(i) ? "Quitar de favoritos: " : "Guardar en favoritos: ") + names[i];
 function render() {
   document.body.classList.toggle("dark", state.dark);
   $("tema").textContent = state.dark ? "☀" : "☾";
@@ -124,7 +126,7 @@ function render() {
         )
           return "";
         count++;
-        return `<article class="card"><div class="cover c${i % 4}" data-open="${i}"><picture>${i < 5 ? `<source media="(prefers-reduced-motion: no-preference)" type="image/svg+xml" srcset="portadas/animadas/${i+1}.svg">` : ""}<img src="portadas/${i+1}.svg" alt=""></picture><b>${num(i)}</b></div><div class="body"><small>${dates[i]} ${read(i) ? " · ✓ Leída" : ""}</small><h3><button class="ficha" data-open="${i}" aria-haspopup="dialog">${names[i]}</button></h3><p>${desc}</p>${recursos(i)}</div></article>`;
+        return `<article class="card"><div class="cover c${i % 4}" data-open="${i}"><picture>${i < 5 ? `<source media="(prefers-reduced-motion: no-preference)" type="image/svg+xml" srcset="portadas/animadas/${i+1}.svg">` : ""}<img src="portadas/${i+1}.svg" alt=""></picture><b>${num(i)}</b><button type="button" class="bookmark" data-fav="${i}" aria-label="${bookmarkLabel(i)}" aria-pressed="${fav(i)}">${bookmarkIcon}</button></div><div class="body"><small>${dates[i]} ${read(i) ? " · ✓ Leída" : ""}</small><h3><button class="ficha" data-open="${i}" aria-haspopup="dialog">${names[i]}</button></h3><p>${desc}</p>${recursos(i)}</div></article>`;
       })
       .join("") ||
     '<p>Sin coincidencias. <button id="reset">Ver todas</button></p>';
@@ -137,8 +139,8 @@ function toggle(key, i) {
   save();
   render();
 }
-const informes = ["antiguedad.pdf", "informes/02.pdf", "informes/03.pdf", "informes/04.pdf", "informes/05.pdf", "informes/06.pdf"];
-const podcasts = {1: "podcasts/02-Medieval.mp3", 2: "podcasts/03-Renacimiento.mp3", 3: "podcasts/04.mp3", 4: "podcasts/05.mp3"};
+const informes = ["antiguedad.pdf", "informes/02.pdf", "informes/03.pdf", "informes/04.pdf", "informes/05.pdf", "informes/06.pdf", "informes/07.pdf", "informes/08.pdf", "informes/09.pdf", "informes/10.pdf", "informes/11.pdf"];
+const podcasts = {1: "podcasts/02-Medieval.mp3", 2: "podcasts/03-Renacimiento.mp3", 3: "podcasts/04.mp3", 4: "podcasts/05.mp3", 6: "podcasts/07.mp3", 7: "podcasts/08.mp3", 10: "podcasts/11.mp3"};
 function recursos(i) {
   const pdf = informes[i], mp3 = podcasts[i];
   const label = mp3 ? "Escuchar podcast de " : "Podcast no disponible de ";
@@ -152,7 +154,7 @@ function recursos(i) {
 }
 const player = document.createElement("dialog");
 player.setAttribute("aria-labelledby","episodio");
-player.innerHTML = '<form method="dialog"><button aria-label="Cerrar podcast">×</button></form><small>Podcast · Gemini</small><h2 id="episodio"></h2><audio controls></audio>';
+player.innerHTML = '<form method="dialog"><button aria-label="Cerrar podcast">×</button></form><small>Podcast</small><h2 id="episodio"></h2><audio controls></audio>';
 document.body.append(player);
 const track = player.querySelector("audio");
 player.onclose = () => track.pause();
@@ -173,7 +175,10 @@ document.addEventListener("play", e => pauseOthers(e.target), true);
 let dlg = document.querySelector("dialog");
 dlg.addEventListener("close", () => dlg.querySelector("audio")?.pause());
 function labels() {
-  $("guardar").textContent = fav(current) ? "★ Guardada" : "☆ Guardar";
+  const guardar = $("guardar");
+  guardar.innerHTML = bookmarkIcon + (fav(current) ? "Guardada" : "Guardar");
+  guardar.setAttribute("aria-label", bookmarkLabel(current));
+  guardar.setAttribute("aria-pressed", String(fav(current)));
   $("leido").textContent = read(current)
     ? "✓ Leída · Desmarcar"
     : "Marcar como leída";
@@ -202,6 +207,15 @@ $("grid").addEventListener("error", e => {
   if (e.target.matches("picture img")) e.target.previousElementSibling?.remove();
 }, true);
 document.onclick = (e) => {
+  const mark = e.target.closest("[data-fav]");
+  if (mark) {
+    const i = Number(mark.dataset.fav);
+    const index = [...document.querySelectorAll("[data-fav]")].indexOf(mark);
+    toggle("fav", i);
+    const remaining = document.querySelectorAll("[data-fav]");
+    (remaining[Math.min(index, remaining.length - 1)] || $("favs")).focus({preventScroll: true});
+    return;
+  }
   const ficha = e.target.closest("[data-open]");
   if (ficha) return openCard(Number(ficha.dataset.open));
   let el = e.target.closest("button");

@@ -242,7 +242,7 @@ output {
   color: #614786;
   background: #e5dff1;
 }
-.cover svg {
+.cover > svg {
   width: 100%;
   position: absolute;
   top: 50%;
@@ -265,9 +265,16 @@ output {
   border-radius: 50%;
   font-size: 22px;
   padding: 0;
-  width: 38px;
-  height: 38px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
 }
+.cover .bookmark[aria-pressed="true"] { background: #152b44; color: #fff3d6; }
+.bookmark[aria-pressed="true"] svg, #guardar[aria-pressed="true"] svg { fill: currentColor; }
+.bookmark:focus-visible { outline: 3px solid #ffbc65; outline-offset: 2px; }
+#guardar { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; }
 .body {
   padding: 24px;
   display: flex;
