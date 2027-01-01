@@ -647,7 +647,7 @@ body.dark .tool-status.private { background:#303541; color:#efbf71; }
 @media(max-width:520px) { .tool-card { padding:14px; gap:12px; } .tool-icon { width:54px; height:54px; } .tool-icon img { width:32px; height:32px; } .tool-desc { font-size:13px; } .tool-arrow { font-size:19px; } }
 
 /* Los clips de portada se descargan solo al entrar en pantalla. */
-.cover.has-video { height:auto; padding-bottom:52px; background:#091c32; }
+.cover.has-video { aspect-ratio:auto; flex:0 0 auto; height:auto; padding-bottom:52px; background:#091c32; }
 .cover.has-video picture { aspect-ratio:16/9; height:auto; }
 .cover.has-video .cover-movie { bottom:52px; height:calc(100% - 52px); }
 .cover.has-video b { top:auto; bottom:13px; left:12px; }
