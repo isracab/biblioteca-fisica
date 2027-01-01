@@ -97,6 +97,69 @@ const fav = (i) => state.fav.includes(i),
   read = (i) => state.read.includes(i);
 const bookmarkIcon = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></svg>';
 const bookmarkLabel = i => (fav(i) ? "Quitar de favoritos: " : "Guardar en favoritos: ") + names[i];
+const coverMovies = {0:"portadas/videos/01-antiguedad.mp4",1:"portadas/videos/02-edad-media.mp4",2:"portadas/videos/03-renacimiento.mp4"};
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+let coverObserver;
+const manuallyPaused = new Set();
+const manuallyAllowed = new Set();
+function coverArt(i) {
+  const still = `<img src="portadas/${i+1}.svg" alt="">`;
+  if (!(i in coverMovies)) return `<picture>${i < 5 ? `<source media="(prefers-reduced-motion: no-preference)" type="image/svg+xml" srcset="portadas/animadas/${i+1}.svg">` : ""}${still}</picture>`;
+  return `<picture>${still}</picture><video class="cover-movie" data-src="${coverMovies[i]}" data-cover-i="${i}" preload="none" muted playsinline loop aria-hidden="true" tabindex="-1"></video><button type="button" class="cover-motion" data-motion="${i}" aria-label="Reproducir portada de ${names[i]}" title="Reproducir portada">▶</button>`;
+}
+function coverPlayback(video, visible = video.dataset.visible === "true") {
+  if (!video.isConnected) return;
+  const i = Number(video.dataset.coverI);
+  const button = video.parentElement.querySelector("[data-motion]");
+  const allowed = !document.hidden && visible && !manuallyPaused.has(i) && (!motionQuery.matches || manuallyAllowed.has(i));
+  if (allowed) {
+    if (!video.src) video.src = video.dataset.src;
+    video.muted = true;
+    video.play().catch(() => {});
+  } else video.pause();
+  if (button) {
+    const label = allowed && !video.paused ? "Pausar" : "Reproducir";
+    button.textContent = label === "Pausar" ? "❚❚" : "▶";
+    button.setAttribute("aria-label", `${label} portada de ${names[i]}`);
+    button.title = `${label} portada`;
+  }
+}
+function initCoverMovies() {
+  coverObserver?.disconnect();
+  const videos = [...document.querySelectorAll(".cover-movie")];
+  if ("IntersectionObserver" in window) {
+    coverObserver = new IntersectionObserver(entries => entries.forEach(({target,isIntersecting}) => {
+      target.dataset.visible = String(isIntersecting);
+      coverPlayback(target);
+    }), { threshold: 0.25 });
+  }
+  for (const video of videos) {
+    const button = video.parentElement.querySelector("[data-motion]");
+    const sync = () => {
+      const label = video.paused ? "Reproducir" : "Pausar";
+      button.textContent = video.paused ? "▶" : "❚❚";
+      button.setAttribute("aria-label", `${label} portada de ${names[Number(video.dataset.coverI)]}`);
+      button.title = `${label} portada`;
+    };
+    video.addEventListener("playing", () => {video.classList.add("ready"); sync();});
+    video.addEventListener("pause", sync);
+    video.addEventListener("error", () => {video.classList.remove("ready"); button.hidden = true;});
+    button.addEventListener("click", event => {
+      event.stopPropagation();
+      const i = Number(video.dataset.coverI);
+      if (video.paused) {
+        manuallyPaused.delete(i); manuallyAllowed.add(i);
+        video.dataset.visible = "true";
+      } else { manuallyPaused.add(i); manuallyAllowed.delete(i); }
+      coverPlayback(video);
+    });
+    if (coverObserver) coverObserver.observe(video);
+    else {video.dataset.visible = "true"; coverPlayback(video);}
+  }
+}
+const refreshCoverPlayback = () => document.querySelectorAll(".cover-movie").forEach(video => coverPlayback(video));
+document.addEventListener("visibilitychange", refreshCoverPlayback);
+motionQuery.addEventListener?.("change", () => { manuallyAllowed.clear(); refreshCoverPlayback(); });
 function render() {
   document.body.classList.toggle("dark", state.dark);
   $("tema").textContent = state.dark ? "☀" : "☾";
@@ -108,17 +171,20 @@ function render() {
   document
     .querySelectorAll("[data-f]")
     .forEach((el) => el.setAttribute("aria-pressed", +el.dataset.f === filter));
+  coverObserver?.disconnect();
+  document.querySelectorAll(".cover-movie").forEach(video => video.pause());
   let count = 0;
   $("grid").innerHTML =
     catalogo
       .map(([, desc], i) => {
         if (![true, fav(i), !read(i), read(i)][filter]) return "";
         count++;
-        return `<article class="card"><div class="cover c${i % 4}" data-open="${i}"><picture>${i < 5 ? `<source media="(prefers-reduced-motion: no-preference)" type="image/svg+xml" srcset="portadas/animadas/${i+1}.svg">` : ""}<img src="portadas/${i+1}.svg" alt=""></picture><b>${num(i)}</b><button type="button" class="bookmark" data-fav="${i}" aria-label="${bookmarkLabel(i)}" aria-pressed="${fav(i)}">${bookmarkIcon}</button></div><div class="body"><small>${dates[i]} ${read(i) ? " · ✓ Leída" : ""}</small><h3><button class="ficha" data-open="${i}" aria-haspopup="dialog">${names[i]}</button></h3><p>${desc}</p>${recursos(i)}</div></article>`;
+        return `<article class="card"><div class="cover c${i % 4}${coverMovies[i] ? " has-video" : ""}" data-open="${i}">${coverArt(i)}<b>${num(i)}</b><button type="button" class="bookmark" data-fav="${i}" aria-label="${bookmarkLabel(i)}" aria-pressed="${fav(i)}">${bookmarkIcon}</button></div><div class="body"><small>${dates[i]} ${read(i) ? " · ✓ Leída" : ""}</small><h3><button class="ficha" data-open="${i}" aria-haspopup="dialog">${names[i]}</button></h3><p>${desc}</p>${recursos(i)}</div></article>`;
       })
       .join("") ||
     '<p>Sin coincidencias. <button id="reset">Ver todas</button></p>';
   $("cuenta").textContent = count + " / 11";
+  initCoverMovies();
 }
 function toggle(key, i) {
   let a = state[key];

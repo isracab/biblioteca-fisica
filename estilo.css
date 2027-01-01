@@ -645,3 +645,17 @@ body.dark .tool-status.private { background:#303541; color:#efbf71; }
 .recursos .spotify-episode { grid-column:1/-1; border-color:var(--line); color:var(--soft); min-height:44px; font-size:14px; }
 .recursos .spotify-episode:hover { color:var(--accent); border-color:var(--accent); }
 @media(max-width:520px) { .tool-card { padding:14px; gap:12px; } .tool-icon { width:54px; height:54px; } .tool-icon img { width:32px; height:32px; } .tool-desc { font-size:13px; } .tool-arrow { font-size:19px; } }
+
+/* Los clips de portada se descargan solo al entrar en pantalla. */
+.cover.has-video { height:auto; padding-bottom:52px; background:#091c32; }
+.cover.has-video picture { aspect-ratio:16/9; height:auto; }
+.cover.has-video .cover-movie { bottom:52px; height:calc(100% - 52px); }
+.cover.has-video b { top:auto; bottom:13px; left:12px; }
+.cover.has-video .bookmark { top:auto; bottom:4px; right:12px; }
+.cover.has-video .cover-motion { bottom:4px; left:auto; right:68px; }
+.cover-movie { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; pointer-events:none; background:#091c32; }
+.cover-movie.ready { opacity:1; }
+.cover .cover-motion { inset:auto auto 10px 12px; min-width:44px; min-height:44px; width:44px; height:44px; background:#091c32e8; color:#fff9ec; font-size:16px; box-shadow:0 0 0 1px #ffffff85; z-index:2; }
+.cover .bookmark, .cover b { z-index:2; }
+.cover-motion:focus-visible { outline:3px solid #efbf71; outline-offset:2px; }
+.cover .cover-motion[hidden] { display:none; }
