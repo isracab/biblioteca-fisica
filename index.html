@@ -8,7 +8,7 @@
       name="description"
       content="Once etapas para explorar la historia de la física, desde la Antigüedad hasta la actualidad."
     />
-    <link rel="stylesheet" href="estilo.css?v=10" />
+    <link rel="stylesheet" href="estilo.css?v=11" />
   </head>
   <body>
     <header>
@@ -85,6 +85,11 @@
         </div>
         <div id="grid"></div>
       </section>
+      <section id="spotify" class="wrap spotify-panel" aria-labelledby="spotify-title">
+        <div class="spotify-heading"><span aria-hidden="true" class="spotify-symbol">♫</span><div><small>Archivo de Física · podcast</small><h2 id="spotify-title">Escúchanos en Spotify</h2></div></div>
+        <p>Los episodios de cada etapa histórica estarán disponibles en Spotify próximamente. Por ahora puedes escucharlos directamente en la biblioteca.</p>
+        <a class="spotify-back" href="#etapas">Ver todos los episodios en la biblioteca →</a>
+      </section>
       <section class="wrap aportes" id="contribuir">
         <small>Comunidad</small>
         <h2>¿Quieres contribuir?</h2>
@@ -120,12 +125,44 @@
         </p>
       </section>
       <section id="herramientas" class="wrap" aria-labelledby="tools-title">
+        <small class="tools-kicker">Observatorio · herramientas</small>
         <h2 id="tools-title">Herramientas interactivas</h2>
-        <a href="solar-watch/" class="solar-link">
-          <span aria-hidden="true">☀</span>
-          <span><strong>Solar Watch</strong>Explora el Sol en tres bandas de luz ultravioleta, consulta los rayos X y el índice geomagnético Kp.</span>
-          <span aria-hidden="true">→</span>
-        </a>
+        <aside class="tools-notice" id="tools-notice" aria-label="Aviso de acceso anticipado">
+          <img src="vendor/lucide/lock.svg" alt="" width="30" height="30" class="tools-lock"/>
+          <div><strong>Acceso anticipado</strong><p>Las nuevas herramientas aún no están disponibles para el público general. Deberás iniciar sesión con una cuenta autorizada para ver el contenido.</p></div>
+        </aside>
+        <div class="tools-grid">
+          <a href="solar-watch/" class="tool-card">
+            <span class="tool-icon tool-sun" aria-hidden="true"><img src="vendor/lucide/sun.svg" alt="" width="40" height="40"/></span>
+            <span class="tool-copy"><strong>Solar Watch</strong><span class="tool-desc">Explora el Sol en tres bandas de luz ultravioleta, consulta los rayos X y el índice geomagnético Kp.</span><span class="tool-status available">Disponible</span></span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://telescope-live-observatorio.robedgourd9.chatgpt.site" class="tool-card" data-private-tool aria-describedby="tools-notice" target="_blank" rel="noopener noreferrer">
+            <span class="tool-icon tool-telescope" aria-hidden="true"><img src="vendor/lucide/telescope.svg" alt="" width="40" height="40"/></span>
+            <span class="tool-copy"><strong>Telescope Live</strong><span class="tool-desc">Observaciones de Hubble y James Webb; imágenes y datos de archivo.</span><span class="tool-status private">Acceso privado</span></span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://cosmic-alerts-observatorio.robedgourd9.chatgpt.site" class="tool-card" data-private-tool aria-describedby="tools-notice" target="_blank" rel="noopener noreferrer">
+            <span class="tool-icon tool-galaxy" aria-hidden="true"><img src="vendor/lucide/galaxy.svg" alt="" width="40" height="40"/></span>
+            <span class="tool-copy"><strong>Cosmic Alerts</strong><span class="tool-desc">Alertas astronómicas, supernovas y ondas gravitacionales.</span><span class="tool-status private">Acceso privado</span></span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://earth-pulse-observatorio.robedgourd9.chatgpt.site" class="tool-card" data-private-tool aria-describedby="tools-notice" target="_blank" rel="noopener noreferrer">
+            <span class="tool-icon tool-earth" aria-hidden="true"><img src="vendor/lucide/earth.svg" alt="" width="40" height="40"/></span>
+            <span class="tool-copy"><strong>Earth Pulse</strong><span class="tool-desc">Fenómenos naturales recientes sobre un globo terrestre interactivo.</span><span class="tool-status private">Acceso privado</span></span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://solar-system-3d-observatorio.robedgourd9.chatgpt.site" class="tool-card" data-private-tool aria-describedby="tools-notice" target="_blank" rel="noopener noreferrer">
+            <span class="tool-icon tool-orbit" aria-hidden="true"><img src="vendor/lucide/orbit.svg" alt="" width="40" height="40"/></span>
+            <span class="tool-copy"><strong>Solar System 3D</strong><span class="tool-desc">Explora los planetas, sus órbitas y posiciones.</span><span class="tool-status private">Acceso privado</span></span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="https://asteroid-pixel-radar-observatorio.robedgourd9.chatgpt.site" class="tool-card" data-private-tool aria-describedby="tools-notice" target="_blank" rel="noopener noreferrer">
+            <span class="tool-icon tool-radar" aria-hidden="true"><img src="vendor/lucide/radar.svg" alt="" width="40" height="40"/></span>
+            <span class="tool-copy"><strong>Asteroid Pixel Radar</strong><span class="tool-desc">Aproximaciones de asteroides y trayectorias en un radar retro.</span><span class="tool-status private">Acceso privado</span></span>
+            <span class="tool-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </section>
     </main>
     <footer class="wrap">
@@ -165,7 +202,16 @@
       </div>
       <div id="paper-frame" tabindex="0" aria-label="Página del documento"></div>
     </dialog>
+    <dialog id="tools-access-dialog" class="tools-access-dialog" aria-labelledby="tools-access-title" aria-describedby="tools-access-desc">
+      <div class="access-modal-inner">
+        <p class="tools-kicker">Acceso anticipado</p>
+        <h2 id="tools-access-title">Herramienta privada</h2>
+        <p id="tools-access-desc">Esta herramienta aún no está disponible para el público general. Deberás iniciar sesión con una cuenta autorizada para ver el contenido.</p>
+        <div class="tools-access-actions"><form method="dialog"><button autofocus type="submit">Volver</button></form><a id="tools-access-continue" target="_blank" rel="noopener noreferrer">Continuar ↗</a></div>
+      </div>
+    </dialog>
     <script src="catalogo.js"></script>
-    <script src="app.js?v=12"></script>
+    <script src="app.js?v=13"></script>
+    <script src="herramientas-acceso.js"></script>
   </body>
 </html>

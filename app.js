@@ -129,6 +129,13 @@ function toggle(key, i) {
 }
 const informes = ["antiguedad.pdf", "informes/02.pdf", "informes/03.pdf", "informes/04.pdf", "informes/05.pdf", "informes/06.pdf", "informes/07.pdf", "informes/08.pdf", "informes/09.pdf", "informes/10.pdf", "informes/11.pdf"];
 const podcasts = {1: "podcasts/02-Medieval.mp3", 2: "podcasts/03-Renacimiento.mp3", 3: "podcasts/04.mp3", 4: "podcasts/05.mp3", 5: "podcasts/06.mp3", 6: "podcasts/07.mp3", 7: "podcasts/08.mp3", 8: "podcasts/09.mp3", 9: "podcasts/10.mp3", 10: "podcasts/11.mp3"};
+const spotifyEpisodes = {}; // Añadir enlaces públicos verificados cuando se publiquen.
+function spotifyEpisode(i) {
+  const episode = spotifyEpisodes[i];
+  return episode
+    ? `<a class="spotify-episode" href="${episode}" target="_blank" rel="noopener noreferrer" aria-label="Escuchar ${names[i]} en Spotify">♫ Spotify</a>`
+    : `<a class="spotify-episode spotify-soon" href="#spotify" aria-label="Spotify: próximamente para ${names[i]}">♫ Spotify · Próximamente</a>`;
+}
 function recursos(i) {
   const pdf = informes[i], mp3 = podcasts[i];
   const label = mp3 ? "Escuchar podcast de " : "Podcast no disponible de ";
@@ -138,6 +145,7 @@ function recursos(i) {
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17v-5a9 9 0 0118 0v5"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>
     </button>
     ${mp3 ? "" : `<span>${pdf ? "Podcast no disponible" : "Resumen y podcast no disponibles"}</span>`}
+    ${spotifyEpisode(i)}
   </div>`;
 }
 const player = document.createElement("dialog");
